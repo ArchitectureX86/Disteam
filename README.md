@@ -1,7 +1,11 @@
 # Disteam
 A bridge for discord and steam - for strange situations.
+
 **Made in Python.**
-*Currently unusable - being built*
+
+*Currently unusable - v0.2*
+
+v(major version).(minor revision)
 
 # The goal:
 The main purpose of this project is to allow one to play a game on their Steamdeck, while having it be detected and **saved** to their Discord profile.
