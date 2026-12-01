@@ -7,7 +7,9 @@ The main purpose of this project is to allow one to play a game on their Steamde
 
 # The basic idea:
 You're gaming on your Steamdeck, you can't have Discord drain your battery, and it doesn't work like Native anyway.
+
 On a separate Windows computer (or mini-vm) with Discord, the script catches the current game on your Steam profile (assuming your activity's public),
+
 The script copies and runs a Dummy-exe (based on your Steam profile and Steamdeck's current game) that tricks Discord to display and log what you are playing, like native.
 
 It would be appreciated if you contributed and fixed my horrific code.
