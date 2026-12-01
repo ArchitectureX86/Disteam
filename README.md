@@ -19,6 +19,8 @@ The script copies and runs a Dummy-exe (based on your Steam profile and Steamdec
 
 Steam profile's game > picked up by Disteam via web requests, fake game is generated and launched > Discord detects that fake game, without needing both Steam and Discord hogging up one devices resources.
 
+For more of a clear idea, look-over (Just-Temmie's Steam Presence)[https://github.com/JustTemmie/steam-presence] repo, That uses a temporary Discord presence, This uses more persistent logging via the Dummy games.
+
 # How to (sortof) use:
 Remove "-ref" from the end of steam_api and steam_user .txt files in main, and paste your Steam API key and User ID into the respectively named files.
 
