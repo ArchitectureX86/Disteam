@@ -17,6 +17,8 @@ On a separate Windows computer (or mini-vm) with Discord, the script catches the
 
 The script copies and runs a Dummy-exe (based on your Steam profile and Steamdeck's current game) that tricks Discord to display and log what you are playing, like native.
 
+Steam profile's game > picked up by Disteam via web requests, fake game is generated and launched > Discord detects that fake game, without needing both Steam and Discord hogging up one devices resources.
+
 # How to (sortof) use:
 Remove "-ref" from the end of steam_api and steam_user .txt files in main, and paste your Steam API key and User ID into the respectively named files.
 
