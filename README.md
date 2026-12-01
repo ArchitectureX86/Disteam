@@ -19,4 +19,6 @@ The script copies and runs a Dummy-exe (based on your Steam profile and Steamdec
 
 It would be appreciated if you contributed and fixed my horrific code.
 
+**I am willing to make things easier myself if the required modules are too scattered to find, learn or install yourself.**
+
 Dummy-exe (core functionality) courtesy of [Jeardey's Discord Fake Game Launcher.](https://github.com/Jeardey/discord-fake-game-launcher).
