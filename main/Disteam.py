@@ -2,11 +2,19 @@ from time import sleep
 import requests
 import pathlib
 import subprocess
+import psutil as psu
 import shutil
 import json
 from pprint import pprint
 import Local_SteamAPI as steam
 from prepackage_usefulpy import log
+
+import os
+import sys
+
+CWD = os.path.dirname(os.path.abspath(sys.argv[0]))
+
+subproc = subprocess
 
 pl = pathlib
 p = pl.Path
@@ -28,6 +36,7 @@ full_rewrite = 0
 # Debug / clear out Games folder.
 clean = 0
 
+# NEEDS FIXING
 if clean == 1:
     if p('Games').exists:
         for i in p('Games').iterdir():
@@ -77,7 +86,7 @@ validgames = {'general': {}, 'steam': {}}
 if full_rewrite == 1:
     log.add("Started script and rewrote/refreshed core files.")
 else:
-    log.add("Started script and loaded present core files into memory-cache.")
+    log.add("Started script and attempting to load present core files into memory-cache.")
 
 for n in ralen(glcache):
     for id in ralen(glcache[n]['third_party_skus']):
@@ -104,6 +113,7 @@ def steampath(x):
     parents[n] = str(glcache[validgames['steam'][x]]['id'])
     n += 1
     readout = []
+    print(glcache[validgames['steam'][x]]['executables'])
     for i in glcache[validgames['steam'][x]]['executables'][0]['name']:
         if i != '/':
             readout.append(i)
@@ -127,21 +137,32 @@ def makegame(x):
         log.add(f'Successfully copied DummyGame')
         p(f'Games/{fullpath[0]}/DummyGame.exe').rename(f'Games/{fullpath[0]}/{fullpath[1]}')
         log.add(f'Successfully renamed DummyGame.exe to {fullpath[1]}')
+    return fullpath
 
-def run():
+def start():
+    id = steam.getGameID()
+    Exists = None
+    procparty = {}
     while True:
-        x = debug_gameid
-        if x != None:
-            proc = makegame(x)
+        if id != None:
+            game = makegame(id)
+            for i in psu.process_iter():
+                if i.name() == game[1]:
+                    Exists = True
+                    break
+                else:
+                    if Exists == True:
+                        Exists = False
+            if not Exists:
+                procparty[len(procparty)] = subproc.Popen(f"Games/{'/'.join(game)}")
         else:
-            try:
-                proc = proc
-            except Exception:
-                proc.wait()
             log.add("No game active, waiting for active game...")
+            for i in procparty:
+                i.terminate()
+                i.wait()
         sleep(5)
 
-makegame(debug_gameid)
+start()
 
 # for root, dirs, files in p(r"Games").walk():
 #     gameslist.append(f'{root}, {dirs}, {files}')

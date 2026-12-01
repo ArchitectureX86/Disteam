@@ -1,1 +1,1 @@
-"Disteam.py"
+"Disteam.py" -python
