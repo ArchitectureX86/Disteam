@@ -26,6 +26,13 @@ Remove "-ref" from the end of steam_api and steam_user .txt files in main, and p
 
 Run Disteam.py in main.
 
+#What IS set up for you:
+A Local_SteamAPI.py file in main, which can be requested by 1 command for an active and public Steam Profile's current game activity.
+
+Code in the Disteam.py file that gets every valid Steam game that Discord can detect.
+
+That's about it.
+
 It would be appreciated if you contributed and fixed my horrific code.
 
 **I am willing to make things easier myself if the required modules are too scattered to find, learn or install yourself.**
