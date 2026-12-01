@@ -1,5 +1,5 @@
 # Disteam
-A bridge for discord and steam - for strange situations.
+A bridge for Discord and Steam(deck) - for strange situations.
 
 **Made in Python.**
 
