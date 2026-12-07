@@ -12,12 +12,12 @@ The main purpose of this project is to allow one to play a game on their Steamde
 
 # The basic idea:
 You're gaming on your Steamdeck, you can't have Discord drain your battery, and it doesn't work like Native anyway.
+<br>On a separate Windows computer (or mini-vm) with Discord, the script catches the current game on your Steam profile (assuming your activity's public),
+<br>The script copies and runs a Dummy-exe (based on your Steam profile and Steamdeck's current game) that tricks Discord to display and log what you are playing, like native.
 
-On a separate Windows computer (or mini-vm) with Discord, the script catches the current game on your Steam profile (assuming your activity's public),
-
-The script copies and runs a Dummy-exe (based on your Steam profile and Steamdeck's current game) that tricks Discord to display and log what you are playing, like native.
-
-Steam profile's game > picked up by Disteam via web requests, fake game is generated and launched > Discord detects that fake game, without needing both Steam and Discord hogging up one devices resources.
+Steam profile's game
+<br> picked up by Disteam via web requests, fake game is generated and launched
+<br>  Discord detects that fake game, without needing both Steam and Discord hogging up one device's resources.
 
 For more of a clear idea, look-over (Just-Temmie's Steam Presence)[https://github.com/JustTemmie/steam-presence] repo, That uses a temporary Discord presence, This uses more persistent logging via the Dummy games.
 
@@ -26,8 +26,8 @@ Remove "-ref" from the end of steam_api and steam_user .txt files in main, and p
 
 Run Disteam.py in main.
 
-#What IS set up for you:
-A Local_SteamAPI.py file in main, which can be requested by 1 command for an active and public Steam Profile's current game activity.
+## What IS set up for you:
+<br>A Local_SteamAPI.py file in main, which can be requested by 1 command for an active and public Steam Profile's current game activity.
 
 Code in the Disteam.py file that gets every valid Steam game that Discord can detect.
 
