@@ -3,14 +3,34 @@ import requests
 import pathlib
 import subprocess
 import psutil as psu
-import shutil
 import json
 from pprint import pprint
 import Local_SteamAPI as steam
 from prepackage_usefulpy import log
-
 import os
+import stat
+import shutil
 import sys
+
+# For file permission issues
+def remove_readonly(func, path, excinfo):
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
+
+# Sanitize executable names
+def sanitize(txt):
+    spec = list('\/:*?"<>|')
+    txt = list(txt)
+    for n in range(len(txt)):
+        try:
+            for char2 in spec:
+                if txt[n] == char2:
+                    txt.pop(n)
+        except Exception:
+            print('out of range')
+            break
+    result = "".join(txt)
+    return result
 
 CWD = os.path.dirname(os.path.abspath(sys.argv[0]))
 
@@ -34,14 +54,16 @@ glcache = []
 full_rewrite = 0
 
 # Debug / clear out Games folder.
-clean = 0
+clean = 1
 
 # NEEDS FIXING
 if clean == 1:
-    if p('Games').exists:
-        for i in p('Games').iterdir():
-            shutil.rmtree(i)
+    if p(f'{CWD}/Games').exists():
+        for i in p(f'{CWD}/Games').iterdir():
+            shutil.rmtree(i, onerror=remove_readonly)
         log.add("Cleaned / cleared out Games folder")
+    else:
+        print("Could not find Games folder.")
 
 # Arbitrary GameID for debugging, using peggle for it's filepath structure as an example.
 debug_gameid = '3480'
@@ -86,7 +108,7 @@ validgames = {'general': {}, 'steam': {}}
 if full_rewrite == 1:
     log.add("Started script and rewrote/refreshed core files.")
 else:
-    log.add("Started script and attempting to load present core files into memory-cache.")
+    log.add("Started script and attempting to load important data into memory-cache.")
 
 for n in ralen(glcache):
     for id in ralen(glcache[n]['third_party_skus']):
@@ -114,7 +136,8 @@ def steampath(x):
     n += 1
     readout = []
     print(glcache[validgames['steam'][x]]['executables'])
-    for i in glcache[validgames['steam'][x]]['executables'][0]['name']:
+    steampath = glcache[validgames['steam'][x]]['executables'][0]['name']
+    for i in steampath:
         if i != '/':
             readout.append(i)
         else:
@@ -125,22 +148,22 @@ def steampath(x):
     game = "".join(readout)
     fullpath = "/".join(parents.values()) + '/' + game
     fullpath2 = ["/".join(parents.values()), game]
+    fullpath2[1] = sanitize(fullpath2[1])
     return fullpath2
 
 def makegame(x):
     fullpath = steampath(x)
-    if not p(f'Games/{fullpath[0]}').exists():
-        p(f'Games/{fullpath[0]}').mkdir(parents=True)
+    if not p(f'{CWD}/Games/{fullpath[0]}').exists():
+        p(f'{CWD}/Games/{fullpath[0]}').mkdir(parents=True)
         log.add(f'Created path "Games/{fullpath[0]}".')
-    if not p(f'Games/{'/'.join(fullpath)}').exists():
-        shutil.copytree('DummyGame', f'Games/{fullpath[0]}', dirs_exist_ok=True)
+    if not p(f'{CWD}/Games/{'/'.join(fullpath)}').exists() and not p(f'{CWD}/Games/{fullpath[0]}/DummyGame.exe').exists():
+        shutil.copytree(f'{CWD}/DummyGame', f'{CWD}/Games/{fullpath[0]}', dirs_exist_ok=True)
         log.add(f'Successfully copied DummyGame')
-        p(f'Games/{fullpath[0]}/DummyGame.exe').rename(f'Games/{fullpath[0]}/{fullpath[1]}')
+        p(f'{CWD}/Games/{fullpath[0]}/DummyGame.exe').rename(f'{CWD}/Games/{"/".join(fullpath)}')
         log.add(f'Successfully renamed DummyGame.exe to {fullpath[1]}')
     return fullpath
 
-def start():
-    id = steam.getGameID()
+def start(id):
     Exists = None
     procparty = {}
     while True:
@@ -151,18 +174,19 @@ def start():
                     Exists = True
                     break
                 else:
-                    if Exists == True:
-                        Exists = False
+                    Exists = False
             if not Exists:
-                procparty[len(procparty)] = subproc.Popen(f"Games/{'/'.join(game)}")
+                procparty[len(procparty)] = subproc.Popen(f"{CWD}/Games/{'/'.join(game)}")
         else:
             log.add("No game active, waiting for active game...")
-            for i in procparty:
-                i.terminate()
-                i.wait()
+            # invalid code
+            # for i in procparty:
+            #     i.terminate()
+            #     i.wait()
+        id = None
         sleep(5)
 
-start()
+start('440')
 
 # for root, dirs, files in p(r"Games").walk():
 #     gameslist.append(f'{root}, {dirs}, {files}')

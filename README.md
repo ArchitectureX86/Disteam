@@ -3,7 +3,7 @@ A bridge for Discord and Steam(deck) - for strange situations.
 
 **Made in Python.**
 
-*Currently unusable - v0.2*
+*Currently unusable - v0.3*
 
 v(major version).(minor revision)
 
