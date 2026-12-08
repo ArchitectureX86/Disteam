@@ -38,7 +38,8 @@ Dummy-exe (core functionality) courtesy of [Jeardey's Discord Fake Game Launcher
 # Version tracking
 
 ### *Latest concern*
-fix the horrible debugging methods within the code
+fix the horrible debugging methods within the code,
+<br>the script inexplicably creates duplicate Games and json files in Disteam and Disteam/main directories, despite the intention to only perform Disteam/main.
 
 ### v1.0
 The script is usable! The code is janky as all hell, but "it works on my machine!"
