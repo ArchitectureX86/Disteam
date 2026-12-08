@@ -1,3 +1,5 @@
+###### Most commit details are Copilot generated.
+
 # Disteam
 A bridge for Discord and Steam(deck) - for strange situations.
 <br>**Made in Python.**
