@@ -3,3 +3,6 @@ main/steam_user.txt
 main/Games
 main/GamesList.json
 main/GamesList_Pretty.json
+GamesList.json
+GamesList_Pretty.json
+pip_install_DEV.bat

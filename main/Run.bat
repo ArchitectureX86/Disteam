@@ -1,1 +1,2 @@
-"Disteam.py" -python
+python "Disteam.py"
+pause

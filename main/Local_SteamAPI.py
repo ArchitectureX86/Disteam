@@ -16,11 +16,14 @@ steamurl = f"https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/?k
 
 # The user of the u_id has to have a game running for the game's ID to print.
 def getGameID():
-    with requests.get(steamurl) as resp:
-        resp.raise_for_status()
-    content = str(resp.text)
-    j_dict = json.loads(content)
     try:
-        return (str(j_dict['response']['players'][0]['gameid']))
-    except:
-        return None
+        with requests.get(steamurl) as resp:
+            resp.raise_for_status()
+        content = str(resp.text)
+        j_dict = json.loads(content)
+        try:
+            return (str(j_dict['response']['players'][0]['gameid']))
+        except:
+            return None
+    except Exception:
+        print("Could not reach steam servers, no internet?")
