@@ -194,4 +194,4 @@ def start(debug = False):
         sleep(5)
 
 # Start the loop.
-start(True)
+start()
